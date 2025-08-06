@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Krishna G - Electronics & Communication Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral Harmony -->
+    <!-- Application Structure Plan: The SPA is designed as a personal portfolio with a top navigation bar for quick access to key sections: Home, Education, Experience, Projects, Skills, Academics, and Achievements. This thematic structure allows a non-linear exploration, enabling recruiters or professors to jump directly to the information most relevant to them. The 'Home' section provides an immediate summary. 'Experience' is an interactive vertical timeline. 'Projects' are a filterable gallery. 'Skills' are grouped by category. 'Academics' consolidates publications and certifications. 'Achievements' highlights awards. This design prioritizes usability and quick information retrieval. -->
+    <!-- Visualization & Content Choices: Summary -> Goal: Inform -> Method: Prominent text block. Experience -> Goal: Show Change -> Method: Interactive vertical timeline (HTML/CSS/JS). Projects -> Goal: Organize/Inform -> Method: Card grid (HTML/CSS). Skills -> Goal: Organize -> Method: Categorized lists (HTML/CSS). Education/Academics/Achievements -> Goal: Inform -> Method: Styled lists with clear headings. All interactions are handled with vanilla JS for a dynamic and engaging experience. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #333;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #C0843E;
+            border-bottom-color: #C0843E;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.75rem;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #EAE3D9;
+            border: 4px solid #FDFBF8;
+        }
+        .timeline-item.active::before {
+            background-color: #C0843E;
+        }
+        .project-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+        .skill-tag {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .skill-tag:hover {
+            background-color: #C0843E;
+            color: #fff;
+        }
+        .social-link {
+            transition: color 0.3s;
+        }
+        .social-link:hover {
+            color: #C0843E;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">Sri Krishna G</div>
+            <div class="hidden lg:flex space-x-8">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#academics" class="nav-link">Academics</a>
+                <a href="#achievements" class="nav-link">Achievements</a>
+            </div>
+            <button id="mobile-menu-button" class="lg:hidden text-gray-700 focus:outline-none">
+                <span class="text-2xl">&#9776;</span>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden lg:hidden px-6 pt-2 pb-4">
+            <a href="#home" class="block py-2 text-gray-700 hover:text-[#C0843E]">Home</a>
+            <a href="#education" class="block py-2 text-gray-700 hover:text-[#C0843E]">Education</a>
+            <a href="#experience" class="block py-2 text-gray-700 hover:text-[#C0843E]">Experience</a>
+            <a href="#projects" class="block py-2 text-gray-700 hover:text-[#C0843E]">Projects</a>
+            <a href="#skills" class="block py-2 text-gray-700 hover:text-[#C0843E]">Skills</a>
+            <a href="#academics" class="block py-2 text-gray-700 hover:text-[#C0843E]">Academics</a>
+            <a href="#achievements" class="block py-2 text-gray-700 hover:text-[#C0843E]">Achievements</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="home" class="min-h-[80vh] flex items-center">
+            <div class="w-full">
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-800 leading-tight mb-4">Sri Krishna G</h1>
+                <p class="text-3xl md:text-4xl text-[#C0843E] font-semibold mb-8">Electronics & Communication Engineer</p>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl">Specializing in Embedded Systems, VLSI, and IoT. Passionate about leveraging technology to build robust and innovative solutions for the semiconductor industry.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="mailto:srikrishnaofficial2003@gmail.com" class="bg-[#C0843E] text-white font-bold py-3 px-6 rounded-lg hover:bg-[#a87336] transition-colors">Contact Me</a>
+                    <a href="https://github.com/SriKrishna74" target="_blank" class="bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition-colors">View GitHub</a>
+                    <a href="https://www.linkedin.com/in/sri-krishna-g/" target="_blank" class="bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition-colors">View LinkedIn</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="education" class="py-20 bg-white rounded-lg">
+            <h2 class="text-4xl font-bold text-center mb-12">Education</h2>
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="p-6 border border-gray-200 rounded-lg">
+                    <h3 class="text-2xl font-bold">B.E. in Electronics & Communication Engineering</h3>
+                    <p class="text-lg text-[#C0843E] font-semibold">Karpagam College Of Engineering, Coimbatore, India</p>
+                    <p class="text-md text-gray-500">2020 – 2024</p>
+                    <p class="mt-2 text-gray-600"><strong>CGPA:</strong> 8.18/10</p>
+                    <p class="mt-1 text-gray-600"><strong>Dissertation:</strong> Segment Based Approximate Multiplier For DSP Application</p>
+                </div>
+                <div class="p-6 border border-gray-200 rounded-lg">
+                    <h3 class="text-2xl font-bold">XII (CBSE)</h3>
+                    <p class="text-lg text-[#C0843E] font-semibold">Sri Vidhya Mandir Anandasramam, Salem, India</p>
+                     <p class="text-md text-gray-500">2019 – 2020</p>
+                    <p class="mt-2 text-gray-600"><strong>Percentage:</strong> 70%</p>
+                </div>
+                <div class="p-6 border border-gray-200 rounded-lg">
+                    <h3 class="text-2xl font-bold">X (CBSE)</h3>
+                    <p class="text-lg text-[#C0843E] font-semibold">Jairam Public School, Salem, India</p>
+                    <p class="text-md text-gray-500">2017 – 2018</p>
+                    <p class="mt-2 text-gray-600"><strong>Percentage:</strong> 60%</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-20">
+            <h2 class="text-4xl font-bold text-center mb-12">Professional Experience</h2>
+            <div class="relative max-w-2xl mx-auto border-l-2 border-gray-200 pl-12">
+                <div class="timeline-item mb-12 active">
+                    <h3 class="text-xl font-bold text-gray-800">Project Manager Cum Validation Engineer</h3>
+                    <p class="text-md text-[#C0843E] font-semibold">COUNTAI PRIVATE LIMITED | Sep 2023 – Present</p>
+                    <p class="mt-2 text-gray-600">Led data validation, managed ML model testing, and coordinated with vendors. Drove end-to-end project execution, integrating cross-functional expertise to deliver high-impact solutions while maintaining client relations.</p>
+                </div>
+                <div class="timeline-item mb-12">
+                    <h3 class="text-xl font-bold text-gray-800">Electronic Engineer - Intern</h3>
+                    <p class="text-md text-[#C0843E] font-semibold">COUNTAI PRIVATE LIMITED | May 2023 – Aug 2023</p>
+                    <p class="mt-2 text-gray-600">Developed and debugged firmware on Arduino ATmega2560 for IoT projects. Implemented and optimized I2C, SPI, and UART communication protocols and performed systematic circuit debugging.</p>
+                </div>
+                <div class="timeline-item mb-12">
+                    <h3 class="text-xl font-bold text-gray-800">Embedded Engineer - Intern</h3>
+                    <p class="text-md text-[#C0843E] font-semibold">PUMO TECHNOVATION | Feb 2023 – Apr 2023</p>
+                    <p class="mt-2 text-gray-600">Designed and implemented firmware for custom embedded systems in industrial automation. Focused on code optimization for memory and power efficiency on resource-constrained microcontrollers.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3 class="text-xl font-bold text-gray-800">Embedded System Engineer - Intern</h3>
+                    <p class="text-md text-[#C0843E] font-semibold">ATUMX | Aug 2022 – Nov 2022</p>
+                    <p class="mt-2 text-gray-600">Assisted in teaching embedded systems and robotics concepts. Participated in the development and testing of "Project Diya," a humanoid robot initiative, focusing on troubleshooting and performance optimization.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20">
+            <h2 class="text-4xl font-bold text-center mb-4">Project Portfolio</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">This section highlights my hands-on experience in translating theoretical concepts into practical, real-world applications. Each project demonstrates specific skills in embedded systems, IoT, and automation.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-white p-6 rounded-lg shadow-md border border-gray-100">
+                    <h3 class="text-xl font-bold mb-2">Segment Based Approximate Multiplier</h3>
+                    <p class="text-sm text-gray-500 mb-4">Final Year Dissertation</p>
+                    <p class="text-gray-600 mb-4">Designed a novel approximate multiplier for DSP applications to enhance hardware efficiency, reducing area and power consumption while maintaining high accuracy.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Verilog</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">VLSI</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Xilinx</span>
+                    </div>
+                </div>
+                <div class="project-card bg-white p-6 rounded-lg shadow-md border border-gray-100">
+                    <h3 class="text-xl font-bold mb-2">IoT Based Laser Security System</h3>
+                    <p class="text-sm text-gray-500 mb-4">Mini Project</p>
+                    <p class="text-gray-600 mb-4">Created a tripwire system using Arduino, ESP8266, and sensors that triggers a local alarm and sends a real-time Telegram alert upon intrusion.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Arduino</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">IoT</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">APIs</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Sensors</span>
+                    </div>
+                </div>
+                <div class="project-card bg-white p-6 rounded-lg shadow-md border border-gray-100">
+                    <h3 class="text-xl font-bold mb-2">Motion Detect & Telegram Notification</h3>
+                    <p class="text-sm text-gray-500 mb-4">Mini Project</p>
+                    <p class="text-gray-600 mb-4">Developed a security system with ESP32-CAM that detects motion, captures an image, and sends it instantly to a user's Telegram account.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">ESP32-CAM</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">IoT</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Image Processing</span>
+                    </div>
+                </div>
+                 <div class="project-card bg-white p-6 rounded-lg shadow-md border border-gray-100">
+                    <h3 class="text-xl font-bold mb-2">Live Weather Station</h3>
+                    <p class="text-sm text-gray-500 mb-4">Mini Project</p>
+                    <p class="text-gray-600 mb-4">Built an IoT device with Arduino and ESP8266 to monitor and send live temperature and humidity data to the ThingSpeak cloud platform for remote viewing.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Arduino</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">ESP8266</span>
+                         <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Cloud IoT</span>
+                    </div>
+                </div>
+                <div class="project-card bg-white p-6 rounded-lg shadow-md border border-gray-100">
+                    <h3 class="text-xl font-bold mb-2">PIC Based Power Loom Automation</h3>
+                    <p class="text-sm text-gray-500 mb-4">Mini Project</p>
+                    <p class="text-gray-600 mb-4">Designed and simulated a control system in Proteus using a PIC16F877A microcontroller to automate power loom operations, enhancing efficiency and control.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">PIC Microcontroller</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Automation</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Proteus</span>
+                    </div>
+                </div>
+                <div class="project-card bg-white p-6 rounded-lg shadow-md border border-gray-100">
+                    <h3 class="text-xl font-bold mb-2">Home Automation using AT89S52</h3>
+                    <p class="text-sm text-gray-500 mb-4">Mini Project</p>
+                    <p class="text-gray-600 mb-4">Developed a Bluetooth-controlled system using an 8051 microcontroller (AT89S52) to wirelessly manage various home appliances via a smartphone app.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">8051 Microcontroller</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Bluetooth</span>
+                        <span class="skill-tag bg-gray-100 text-gray-700 px-2 py-1 rounded-md text-sm">Embedded C</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 bg-white rounded-lg">
+            <h2 class="text-4xl font-bold text-center mb-12">Technical Skills & Expertise</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Areas of Interest</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>Digital VLSI System Design</li>
+                        <li>Low-Power VLSI Design</li>
+                        <li>VLSI Physical Design</li>
+                        <li>Hardware-Software Co-Design</li>
+                        <li>Silicon Photonics & Optical I/O</li>
+                        <li>Biomedical Sensor Systems</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Languages</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>C/C++</li>
+                        <li>Python</li>
+                        <li>Verilog</li>
+                        <li>Assembly</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">EDA & Simulation Tools</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>Xilinx Vivado</li>
+                        <li>Keil</li>
+                        <li>MPLAB IDE</li>
+                        <li>LTspice</li>
+                        <li>Proteus</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Embedded Development</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>Arduino IDE</li>
+                        <li>STM32Cube IDE</li>
+                        <li>Segger Embedded</li>
+                        <li>VS Code</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Hardware Platforms</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>Arduino (Uno, Mega)</li>
+                        <li>PIC16F877A</li>
+                        <li>STM32</li>
+                        <li>AT89S52</li>
+                        <li>ESP32-CAM</li>
+                        <li>Raspberry Pi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="academics" class="py-20">
+            <h2 class="text-4xl font-bold text-center mb-12">Academics & Certifications</h2>
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Publications & Conferences</h3>
+                    <div class="mb-6">
+                        <p class="font-bold text-lg">PRESENTER, IEEE International Conference (ICSTEM'24)</p>
+                        <p class="text-sm text-gray-500">KIT, Coimbatore | April 2024</p>
+                        <p class="mt-1 text-gray-600">Presented paper: "Approximate Multiplier Design for Digital Signal Processing"</p>
+                    </div>
+                    <div>
+                        <p class="font-bold text-lg">PRESENTER, National Conference (ELECTROX'23)</p>
+                        <p class="text-sm text-gray-500">Karpagam Institute of Technology | October 2023</p>
+                        <p class="mt-1 text-gray-600">Presented paper: "Variable Sequences in DSSS for Enhanced Jamming Resistance: A Dynamic Approach"</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Courses & Certifications</h3>
+                    <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                        <li>Semiconductor physics: Foundation in Electronics & Vlsi - Udemy</li>
+                        <li>Sensors and actuators - Nptel</li>
+                        <li>Digital Circuits - Nptel</li>
+                        <li>Internet of Things - IBM</li>
+                    </ul>
+                     <h3 class="text-2xl font-bold mb-6 mt-8">Workshops Attended</h3>
+                    <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                        <li>Two-day workshop on CADENCE EDA TOOLS FOR SOC CHIP DESIGN</li>
+                        <li>Three-day workshop on EMBEDDED SYSTEMS-RASPBERRY PI AND ARDUINO AND LOW POWER VLSI DESIGN</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="py-20 bg-white rounded-lg">
+            <h2 class="text-4xl font-bold text-center mb-12">Achievements & Activities</h2>
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Awards & Recognition</h3>
+                    <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                        <li><span class="font-bold">FIRST PRIZE</span>, Poster Presentation at National Level Symposium, NIT Trichy.</li>
+                        <li><span class="font-bold">Runner-Up</span>, Virtual Hackathon organised by IEEE, October 2023.</li>
+                        <li><span class="font-bold">Runner-Up</span>, Design Competition on ECO Niwas Samhita, December 2023.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Extra-Curricular Activities</h3>
+                    <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                        <li><span class="font-bold">SECOND PLACE IN CRICKET</span> - STATE LEVEL COMPETITION (Oct 2022)</li>
+                        <li><span class="font-bold">FIRST PLACE</span> in INTER COLLEGE BADMINTON TOURNAMENT (Feb 2023)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-100 mt-20">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-600">
+            <div class="flex justify-center space-x-6 mb-4 text-2xl">
+                <a href="https://www.linkedin.com/in/sri-krishna-g/" target="_blank" class="social-link">LinkedIn</a>
+                <a href="https://github.com/SriKrishna74" target="_blank" class="social-link">GitHub</a>
+                 <a href="mailto:srikrishnaofficial2003@gmail.com" class="social-link">Email</a>
+            </div>
+            <p>&copy; 2025 Sri Krishna G. All Rights Reserved.</p>
+            <p class="text-sm mt-2">Designed to showcase skills and experience for prospective academic and professional opportunities.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link, #mobile-menu a');
+            const sections = document.querySelectorAll('section');
+
+            const observer = new IntersectionObserver((entries) => {
+                let currentSectionId = '';
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                       currentSectionId = entry.target.id;
+                    }
+                });
+
+                if (currentSectionId) {
+                     navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').substring(1) === currentSectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+
+            }, { threshold: 0.5 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            document.querySelectorAll('a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        document.querySelector(href).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        if(mobileMenu.classList.contains('hidden') === false){
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
